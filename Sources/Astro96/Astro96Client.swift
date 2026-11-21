@@ -84,7 +84,7 @@ public final class Astro96Client: @unchecked Sendable {
         } else {
             self.app = nil
         }
-        self.userAgent = "96astro-swift/0.3.1 plt/" + Astro96Client.platform
+        self.userAgent = "96astro-swift/0.3.2 plt/" + Astro96Client.platform
         let trimmed = baseURL.hasSuffix("/") ? String(baseURL.dropLast()) : baseURL
         // The key is sent on every call, so only https is accepted (plain http only for localhost).
         let parts = URLComponents(string: trimmed)
@@ -1704,6 +1704,6 @@ public final class Astro96Client: @unchecked Sendable {
     public func ayadiFull(_ json: String) async throws -> String { try await call("vastu", "ayadi-full", json) }
     /// Brihaspati Samvatsara (DrikPanchang-calibrated).
     public func brihaspatiSamvatsaraCalibrated(_ json: String) async throws -> String { try await call("panchang", "brihaspati-samvatsara-calibrated", json) }
-    /// Rashi Dasha Antardashas (equal twelfths).
+    /// Rashi Dasha Antardashas (equal twelfths or BPHS).
     public func rashiAntardasha(_ json: String) async throws -> String { try await call("dashas", "rashi-antardasha", json) }
 }
