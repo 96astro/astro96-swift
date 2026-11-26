@@ -84,7 +84,7 @@ public final class Astro96Client: @unchecked Sendable {
         } else {
             self.app = nil
         }
-        self.userAgent = "96astro-swift/0.3.4 plt/" + Astro96Client.platform
+        self.userAgent = "96astro-swift/0.3.5 plt/" + Astro96Client.platform
         let trimmed = baseURL.hasSuffix("/") ? String(baseURL.dropLast()) : baseURL
         // The key is sent on every call, so only https is accepted (plain http only for localhost).
         let parts = URLComponents(string: trimmed)
@@ -404,10 +404,6 @@ public final class Astro96Client: @unchecked Sendable {
     public func d1Markers(_ json: String) async throws -> String { try await call("vedic-charts", "d1-markers", json) }
     /// Find Ascendant.
     public func findAscendant(_ json: String) async throws -> String { try await call("utilities", "find-ascendant", json) }
-    /// Birth Time Sensitivity.
-    public func birthTimeSensitivity(_ json: String) async throws -> String { try await call("utilities", "birth-time-sensitivity", json) }
-    /// Birth Time Rectification.
-    public func birthTimeRectification(_ json: String) async throws -> String { try await call("utilities", "birth-time-rectification", json) }
     /// Find Moon Sign.
     public func findMoonSign(_ json: String) async throws -> String { try await call("utilities", "find-moon-sign", json) }
     /// Find Sun Sign.
@@ -974,6 +970,10 @@ public final class Astro96Client: @unchecked Sendable {
     public func gemDetailsAll(_ json: String) async throws -> String { try await call("remedies", "gem-details-all", json) }
     /// Rudraksha Recommendation.
     public func rudraksha(_ json: String) async throws -> String { try await call("remedies", "rudraksha", json) }
+    /// Gemstone Fit for a Chart.
+    public func gemstoneFit(_ json: String) async throws -> String { try await call("remedies", "gemstone-fit", json) }
+    /// Rudraksha Fit for a Chart.
+    public func rudrakshaFit(_ json: String) async throws -> String { try await call("remedies", "rudraksha-fit", json) }
     /// Nakshatra Vastu.
     public func nakshatraVastu(_ json: String) async throws -> String { try await call("remedies", "nakshatra-vastu", json) }
     /// Nakshatra Vastu Catalogue.
@@ -1344,36 +1344,6 @@ public final class Astro96Client: @unchecked Sendable {
     public func palmQuestion(_ json: String) async throws -> String { try await call("palmistry", "palm-question", json) }
     /// Palm Compatibility.
     public func palmCompatibility(_ json: String) async throws -> String { try await call("palmistry", "palm-compatibility", json) }
-    /// Palm Scan.
-    public func palmScan(_ json: String) async throws -> String { try await call("palmistry", "palm-scan", json) }
-    /// Your Hand: Hand Type.
-    public func palmScanHandType(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-hand-type", json) }
-    /// Your Hand: Fingers.
-    public func palmScanFingers(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-fingers", json) }
-    /// Your Hand: Major Lines.
-    public func palmScanMajorLines(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-major-lines", json) }
-    /// Your Hand: Minor Lines.
-    public func palmScanMinorLines(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-minor-lines", json) }
-    /// Your Hand: Mounts.
-    public func palmScanMounts(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-mounts", json) }
-    /// Your Hand: Special Features.
-    public func palmScanSpecialFeatures(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-special-features", json) }
-    /// Palm Reading: Personality.
-    public func palmScanReadingPersonality(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-personality", json) }
-    /// Palm Reading: Career.
-    public func palmScanReadingCareer(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-career", json) }
-    /// Palm Reading: Money.
-    public func palmScanReadingMoney(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-money", json) }
-    /// Palm Reading: Love.
-    public func palmScanReadingLove(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-love", json) }
-    /// Palm Reading: Marriage.
-    public func palmScanReadingMarriage(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-marriage", json) }
-    /// Palm Reading: Health.
-    public func palmScanReadingHealth(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-health", json) }
-    /// Palm Reading: Challenges.
-    public func palmScanReadingChallenges(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-challenges", json) }
-    /// Palm Reading: Luck.
-    public func palmScanReadingLuck(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-luck", json) }
     /// Whole Face Reading.
     public func faceReading(_ json: String) async throws -> String { try await call("face-reading", "face-reading", json) }
     /// Face: Face Shape.
@@ -1420,38 +1390,6 @@ public final class Astro96Client: @unchecked Sendable {
     public func faceLuck(_ json: String) async throws -> String { try await call("face-reading", "face-luck", json) }
     /// Face: Challenges.
     public func faceChallenges(_ json: String) async throws -> String { try await call("face-reading", "face-challenges", json) }
-    /// Face Scan.
-    public func faceScan(_ json: String) async throws -> String { try await call("face-reading", "face-scan", json) }
-    /// Your Face: Shape & Zones.
-    public func faceScanShapeZones(_ json: String) async throws -> String { try await call("face-reading", "face-scan-shape-zones", json) }
-    /// Your Face: Eyes & Brows.
-    public func faceScanEyesBrows(_ json: String) async throws -> String { try await call("face-reading", "face-scan-eyes-brows", json) }
-    /// Your Face: Nose & Cheeks.
-    public func faceScanNoseCheeks(_ json: String) async throws -> String { try await call("face-reading", "face-scan-nose-cheeks", json) }
-    /// Your Face: Mouth, Chin, Jaw & Ears.
-    public func faceScanMouthChinJaw(_ json: String) async throws -> String { try await call("face-reading", "face-scan-mouth-chin-jaw", json) }
-    /// Your Face: Marks & Traits.
-    public func faceScanMarks(_ json: String) async throws -> String { try await call("face-reading", "face-scan-marks", json) }
-    /// Face Reading: Personality.
-    public func faceScanReadingPersonality(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-personality", json) }
-    /// Face Reading: Career.
-    public func faceScanReadingCareer(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-career", json) }
-    /// Face Reading: Wealth.
-    public func faceScanReadingWealth(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-wealth", json) }
-    /// Face Reading: Love.
-    public func faceScanReadingLove(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-love", json) }
-    /// Face Reading: Marriage.
-    public func faceScanReadingMarriage(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-marriage", json) }
-    /// Face Reading: Family.
-    public func faceScanReadingFamily(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-family", json) }
-    /// Face Reading: Health.
-    public func faceScanReadingHealth(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-health", json) }
-    /// Face Reading: Wisdom.
-    public func faceScanReadingWisdom(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-wisdom", json) }
-    /// Face Reading: Luck.
-    public func faceScanReadingLuck(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-luck", json) }
-    /// Face Reading: Challenges.
-    public func faceScanReadingChallenges(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-challenges", json) }
     /// Daily Text by Life Area, for a Sign.
     public func signDailyAreas(_ json: String) async throws -> String { try await call("predictions", "sign-daily-areas", json) }
     /// Daily Text by Life Area, for a Birth.
@@ -1772,4 +1710,84 @@ public final class Astro96Client: @unchecked Sendable {
     public func brihaspatiSamvatsaraCalibrated(_ json: String) async throws -> String { try await call("panchang", "brihaspati-samvatsara-calibrated", json) }
     /// Rashi Dasha Antardashas (equal twelfths or BPHS).
     public func rashiAntardasha(_ json: String) async throws -> String { try await call("dashas", "rashi-antardasha", json) }
+    /// Tarot Card Library.
+    public func tarotCards(_ json: String) async throws -> String { try await call("tarot", "tarot-cards", json) }
+    /// Tarot Card Meaning.
+    public func tarotCard(_ json: String) async throws -> String { try await call("tarot", "tarot-card", json) }
+    /// Tarot Spread Catalogue.
+    public func tarotSpreads(_ json: String) async throws -> String { try await call("tarot", "tarot-spreads", json) }
+    /// Tarot Reading.
+    public func tarotReading(_ json: String) async throws -> String { try await call("tarot", "tarot-reading", json) }
+    /// Tarot Card of the Day.
+    public func tarotDailyCard(_ json: String) async throws -> String { try await call("tarot", "tarot-daily-card", json) }
+    /// Tarot Birth and Year Cards.
+    public func tarotBirthCard(_ json: String) async throws -> String { try await call("tarot", "tarot-birth-card", json) }
+    /// Tarot Journal Insights.
+    public func tarotInsights(_ json: String) async throws -> String { try await call("tarot", "tarot-insights", json) }
+    /// Birth Time Sensitivity.
+    public func birthTimeSensitivity(_ json: String) async throws -> String { try await call("utilities", "birth-time-sensitivity", json) }
+    /// Birth Time Rectification.
+    public func birthTimeRectification(_ json: String) async throws -> String { try await call("utilities", "birth-time-rectification", json) }
+    /// Palm Scan.
+    public func palmScan(_ json: String) async throws -> String { try await call("palmistry", "palm-scan", json) }
+    /// Your Hand: Hand Type.
+    public func palmScanHandType(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-hand-type", json) }
+    /// Your Hand: Fingers.
+    public func palmScanFingers(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-fingers", json) }
+    /// Your Hand: Major Lines.
+    public func palmScanMajorLines(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-major-lines", json) }
+    /// Your Hand: Minor Lines.
+    public func palmScanMinorLines(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-minor-lines", json) }
+    /// Your Hand: Mounts.
+    public func palmScanMounts(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-mounts", json) }
+    /// Your Hand: Special Features.
+    public func palmScanSpecialFeatures(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-special-features", json) }
+    /// Palm Reading: Personality.
+    public func palmScanReadingPersonality(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-personality", json) }
+    /// Palm Reading: Career.
+    public func palmScanReadingCareer(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-career", json) }
+    /// Palm Reading: Money.
+    public func palmScanReadingMoney(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-money", json) }
+    /// Palm Reading: Love.
+    public func palmScanReadingLove(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-love", json) }
+    /// Palm Reading: Marriage.
+    public func palmScanReadingMarriage(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-marriage", json) }
+    /// Palm Reading: Health.
+    public func palmScanReadingHealth(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-health", json) }
+    /// Palm Reading: Challenges.
+    public func palmScanReadingChallenges(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-challenges", json) }
+    /// Palm Reading: Luck.
+    public func palmScanReadingLuck(_ json: String) async throws -> String { try await call("palmistry", "palm-scan-reading-luck", json) }
+    /// Face Scan.
+    public func faceScan(_ json: String) async throws -> String { try await call("face-reading", "face-scan", json) }
+    /// Your Face: Shape & Zones.
+    public func faceScanShapeZones(_ json: String) async throws -> String { try await call("face-reading", "face-scan-shape-zones", json) }
+    /// Your Face: Eyes & Brows.
+    public func faceScanEyesBrows(_ json: String) async throws -> String { try await call("face-reading", "face-scan-eyes-brows", json) }
+    /// Your Face: Nose & Cheeks.
+    public func faceScanNoseCheeks(_ json: String) async throws -> String { try await call("face-reading", "face-scan-nose-cheeks", json) }
+    /// Your Face: Mouth, Chin, Jaw & Ears.
+    public func faceScanMouthChinJaw(_ json: String) async throws -> String { try await call("face-reading", "face-scan-mouth-chin-jaw", json) }
+    /// Your Face: Marks & Traits.
+    public func faceScanMarks(_ json: String) async throws -> String { try await call("face-reading", "face-scan-marks", json) }
+    /// Face Reading: Personality.
+    public func faceScanReadingPersonality(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-personality", json) }
+    /// Face Reading: Career.
+    public func faceScanReadingCareer(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-career", json) }
+    /// Face Reading: Wealth.
+    public func faceScanReadingWealth(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-wealth", json) }
+    /// Face Reading: Love.
+    public func faceScanReadingLove(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-love", json) }
+    /// Face Reading: Marriage.
+    public func faceScanReadingMarriage(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-marriage", json) }
+    /// Face Reading: Family.
+    public func faceScanReadingFamily(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-family", json) }
+    /// Face Reading: Health.
+    public func faceScanReadingHealth(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-health", json) }
+    /// Face Reading: Wisdom.
+    public func faceScanReadingWisdom(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-wisdom", json) }
+    /// Face Reading: Luck.
+    public func faceScanReadingLuck(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-luck", json) }
+    /// Face Reading: Challenges.
+    public func faceScanReadingChallenges(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-challenges", json) }
 }
