@@ -84,7 +84,7 @@ public final class Astro96Client: @unchecked Sendable {
         } else {
             self.app = nil
         }
-        self.userAgent = "96astro-swift/0.3.6 plt/" + Astro96Client.platform
+        self.userAgent = "96astro-swift/0.3.7 plt/" + Astro96Client.platform
         let trimmed = baseURL.hasSuffix("/") ? String(baseURL.dropLast()) : baseURL
         // The key is sent on every call, so only https is accepted (plain http only for localhost).
         let parts = URLComponents(string: trimmed)
@@ -622,12 +622,12 @@ public final class Astro96Client: @unchecked Sendable {
     public func nameSyllables(_ json: String) async throws -> String { try await call("festivals-muhurta", "name-syllables", json) }
     /// Kundli Matching (Ayu Milan).
     public func ayuMilan(_ json: String) async throws -> String { try await call("matching", "ayu-milan", json) }
-    /// Bisuddha Siddhanta Panjika Day.
-    public func bisuddhaDay(_ json: String) async throws -> String { try await call("panchang", "bisuddha-day", json) }
+    /// Bengali Panjika (Modern).
+    public func bengaliPanjikaModern(_ json: String) async throws -> String { try await call("panchang", "bengali-panjika-modern", json) }
     /// Vakya Panchangam (Tamil Vakya).
     public func vakyaMoon(_ json: String) async throws -> String { try await call("panchang", "vakya-moon", json) }
-    /// Gupta Press Panjika (Bengali).
-    public func guptaPressPanchang(_ json: String) async throws -> String { try await call("panchang", "gupta-press-panchang", json) }
+    /// Bengali Panjika (Traditional).
+    public func bengaliPanjikaTraditional(_ json: String) async throws -> String { try await call("panchang", "bengali-panjika-traditional", json) }
     /// Vakya Planets (Mars to Saturn).
     public func vakyaPlanets(_ json: String) async throws -> String { try await call("panchang", "vakya-planets", json) }
     /// Ugadi Year (Samvatsara and Nava Nayaka).
@@ -680,7 +680,7 @@ public final class Astro96Client: @unchecked Sendable {
     public func njattuvela(_ json: String) async throws -> String { try await call("panchang", "njattuvela", json) }
     /// Ashtamangala Prashna (Kerala).
     public func ashtamangalaPrashna(_ json: String) async throws -> String { try await call("predictions", "ashtamangala-prashna", json) }
-    /// Prasna Marga Sphutas.
+    /// Prashna sphutas.
     public func prashnaSphutas(_ json: String) async throws -> String { try await call("predictions", "prashna-sphutas", json) }
     /// Eclipses and Your Chart.
     public func personalEclipses(_ json: String) async throws -> String { try await call("predictions", "personal-eclipses", json) }
@@ -1120,7 +1120,7 @@ public final class Astro96Client: @unchecked Sendable {
     public func locationKpAnalysis(_ json: String) async throws -> String { try await call("location-astrology", "location-kp-analysis", json) }
     /// Compare Two Places.
     public func compareLocations(_ json: String) async throws -> String { try await call("location-astrology", "compare-locations", json) }
-    /// Chara Dasha Schedule (Phaladeepika).
+    /// Chara Dasha Schedule.
     public func locationCharDasha(_ json: String) async throws -> String { try await call("location-astrology", "location-char-dasha", json) }
     /// Yogini Dasha Schedule.
     public func locationYoginiDasha(_ json: String) async throws -> String { try await call("location-astrology", "location-yogini-dasha", json) }
@@ -1326,10 +1326,10 @@ public final class Astro96Client: @unchecked Sendable {
     public func varshaphalHarshaBala(_ json: String) async throws -> String { try await call("tajika", "varshaphal-harsha-bala", json) }
     /// Varshaphal Panchavargeeya Bala.
     public func varshaphalPanchavargeeyaBala(_ json: String) async throws -> String { try await call("tajika", "varshaphal-panchavargeeya-bala", json) }
-    /// Challenge Numbers.
-    public func challengeNumbers(_ json: String) async throws -> String { try await call("numerology", "challenge-numbers", json) }
-    /// Subconscious Self Number.
-    public func subconsciousSelfNumber(_ json: String) async throws -> String { try await call("numerology", "subconscious-self-number", json) }
+    /// Life Challenges.
+    public func lifeChallenges(_ json: String) async throws -> String { try await call("numerology", "life-challenges", json) }
+    /// Hidden Self Number.
+    public func hiddenSelfNumber(_ json: String) async throws -> String { try await call("numerology", "hidden-self-number", json) }
     /// Numerology Match of Two People.
     public func numerologyMatch(_ json: String) async throws -> String { try await call("numerology", "numerology-match", json) }
     /// Daily Numerology Prediction.
@@ -1350,7 +1350,7 @@ public final class Astro96Client: @unchecked Sendable {
     public func baziDetail(_ json: String) async throws -> String { try await call("chinese", "bazi-detail", json) }
     /// Chinese Zodiac Compatibility.
     public func chineseZodiacCompatibility(_ json: String) async throws -> String { try await call("chinese", "chinese-zodiac-compatibility", json) }
-    /// 22 Arcana Birth Matrix.
+    /// Birth Arcana Grid.
     public func arcanaMatrix(_ json: String) async throws -> String { try await call("chinese", "arcana-matrix", json) }
     /// Angel Numbers.
     public func angelNumber(_ json: String) async throws -> String { try await call("chinese", "angel-number", json) }
@@ -1380,11 +1380,9 @@ public final class Astro96Client: @unchecked Sendable {
     public func ashtamangalaArudha(_ json: String) async throws -> String { try await call("predictions", "ashtamangala-arudha", json) }
     /// Badhaka: House of Harm (Kerala).
     public func prashnaBadhaka(_ json: String) async throws -> String { try await call("predictions", "prashna-badhaka", json) }
-    /// Source Registry (how each rule is verified).
-    public func sourceRegistry(_ json: String) async throws -> String { try await call("utilities", "source-registry", json) }
     /// Tertiary, Minor & Converse Progressions.
     public func westernProgressionsExtra(_ json: String) async throws -> String { try await call("western", "western-progressions-extra", json) }
-    /// Ebertin Dial & Planetary Pictures.
+    /// Planetary Pictures Dial.
     public func westernDial(_ json: String) async throws -> String { try await call("western", "western-dial", json) }
     /// Gulika & Mandi (choose the rule).
     public func gulikaMandi(_ json: String) async throws -> String { try await call("vedic-charts", "gulika-mandi", json) }
@@ -1398,58 +1396,58 @@ public final class Astro96Client: @unchecked Sendable {
     public func flyingStars(_ json: String) async throws -> String { try await call("chinese", "flying-stars", json) }
     /// Flying Stars House Chart.
     public func flyingStarsHouse(_ json: String) async throws -> String { try await call("chinese", "flying-stars-house", json) }
-    /// Chinese Year Forecast.
-    public func chineseYearForecast(_ json: String) async throws -> String { try await call("chinese", "chinese-year-forecast", json) }
-    /// Human Design Connection Chart.
-    public func humanDesignConnection(_ json: String) async throws -> String { try await call("human-design", "human-design-connection", json) }
-    /// Human Design Transits.
-    public func humanDesignTransit(_ json: String) async throws -> String { try await call("human-design", "human-design-transit", json) }
-    /// Gene Keys Profile.
-    public func geneKeys(_ json: String) async throws -> String { try await call("human-design", "gene-keys", json) }
-    /// Human Design Summary.
-    public func humanDesign(_ json: String) async throws -> String { try await call("human-design", "human-design", json) }
-    /// Human Design Interpretation.
-    public func humanDesignInterpretation(_ json: String) async throws -> String { try await call("human-design", "human-design-interpretation", json) }
-    /// Human Design Activations.
-    public func humanDesignActivations(_ json: String) async throws -> String { try await call("human-design", "human-design-activations", json) }
-    /// Human Design Centers and Channels.
-    public func humanDesignCentersChannels(_ json: String) async throws -> String { try await call("human-design", "human-design-centers-channels", json) }
-    /// Human Design Bodygraph.
-    public func humanDesignBodygraph(_ json: String) async throws -> String { try await call("human-design", "human-design-bodygraph", json) }
-    /// Human Design Analysis.
-    public func humanDesignAnalysis(_ json: String) async throws -> String { try await call("human-design", "human-design-analysis", json) }
-    /// Human Design Traits.
-    public func humanDesignTraits(_ json: String) async throws -> String { try await call("human-design", "human-design-traits", json) }
+    /// Chinese Zodiac Year Outlook.
+    public func chineseYearOutlook(_ json: String) async throws -> String { try await call("chinese", "chinese-year-outlook", json) }
+    /// Energy Blueprint Connection Chart.
+    public func energyBlueprintConnection(_ json: String) async throws -> String { try await call("energy-blueprint", "energy-blueprint-connection", json) }
+    /// Energy Blueprint Transits.
+    public func energyBlueprintTransit(_ json: String) async throws -> String { try await call("energy-blueprint", "energy-blueprint-transit", json) }
+    /// Life Keys Profile.
+    public func lifeKeys(_ json: String) async throws -> String { try await call("energy-blueprint", "life-keys", json) }
+    /// Energy Blueprint Summary.
+    public func energyBlueprint(_ json: String) async throws -> String { try await call("energy-blueprint", "energy-blueprint", json) }
+    /// Energy Blueprint Interpretation.
+    public func energyBlueprintInterpretation(_ json: String) async throws -> String { try await call("energy-blueprint", "energy-blueprint-interpretation", json) }
+    /// Energy Blueprint Activations.
+    public func energyBlueprintActivations(_ json: String) async throws -> String { try await call("energy-blueprint", "energy-blueprint-activations", json) }
+    /// Energy Blueprint Centers and Channels.
+    public func energyBlueprintCentersChannels(_ json: String) async throws -> String { try await call("energy-blueprint", "energy-blueprint-centers-channels", json) }
+    /// Energy Blueprint Chart.
+    public func energyBlueprintChart(_ json: String) async throws -> String { try await call("energy-blueprint", "energy-blueprint-chart", json) }
+    /// Energy Blueprint Analysis.
+    public func energyBlueprintAnalysis(_ json: String) async throws -> String { try await call("energy-blueprint", "energy-blueprint-analysis", json) }
+    /// Energy Blueprint Traits.
+    public func energyBlueprintTraits(_ json: String) async throws -> String { try await call("energy-blueprint", "energy-blueprint-traits", json) }
     /// Moon Metrics.
     public func moonMetrics(_ json: String) async throws -> String { try await call("panchang", "moon-metrics", json) }
-    /// Moon Phase Reading.
-    public func moonPhaseReading(_ json: String) async throws -> String { try await call("western", "moon-phase-reading", json) }
+    /// Your Moon Phase.
+    public func yourMoonPhase(_ json: String) async throws -> String { try await call("western", "your-moon-phase", json) }
     /// Lilith, Vertex, Fortune and Asteroids.
     public func westernExtraPoints(_ json: String) async throws -> String { try await call("western", "western-extra-points", json) }
     /// Transit Calendar.
     public func westernTransitCalendar(_ json: String) async throws -> String { try await call("western", "western-transit-calendar", json) }
     /// Sun and Rising Compatibility.
     public func westernSunRisingMatch(_ json: String) async throws -> String { try await call("western", "western-sun-rising-match", json) }
-    /// Personality Report.
-    public func westernPersonalityReport(_ json: String) async throws -> String { try await call("western", "western-personality-report", json) }
-    /// Romantic Personality Report.
-    public func westernRomanticPersonality(_ json: String) async throws -> String { try await call("western", "western-romantic-personality", json) }
-    /// Romantic Forecast.
-    public func westernRomanticForecast(_ json: String) async throws -> String { try await call("western", "western-romantic-forecast", json) }
-    /// Friendship Report.
-    public func westernFriendshipReport(_ json: String) async throws -> String { try await call("western", "western-friendship-report", json) }
-    /// Karma and Destiny Report.
-    public func westernKarmaReport(_ json: String) async throws -> String { try await call("western", "western-karma-report", json) }
+    /// Personality Portrait.
+    public func westernPersonalityPortrait(_ json: String) async throws -> String { try await call("western", "western-personality-portrait", json) }
+    /// Love Nature.
+    public func westernLoveNature(_ json: String) async throws -> String { try await call("western", "western-love-nature", json) }
+    /// Love Outlook.
+    public func westernLoveOutlook(_ json: String) async throws -> String { try await call("western", "western-love-outlook", json) }
+    /// Friendship Fit.
+    public func westernFriendshipFit(_ json: String) async throws -> String { try await call("western", "western-friendship-fit", json) }
+    /// Karmic Contacts Reading.
+    public func westernKarmicContacts(_ json: String) async throws -> String { try await call("western", "western-karmic-contacts", json) }
     /// Love Contacts.
     public func westernLoveContacts(_ json: String) async throws -> String { try await call("western", "western-love-contacts", json) }
-    /// Couple Romantic Forecast.
-    public func westernCoupleForecast(_ json: String) async throws -> String { try await call("western", "western-couple-forecast", json) }
+    /// Couple Outlook.
+    public func westernCoupleOutlook(_ json: String) async throws -> String { try await call("western", "western-couple-outlook", json) }
     /// Planet in Sign Reading.
     public func planetInSign(_ json: String) async throws -> String { try await call("predictions", "planet-in-sign", json) }
     /// Sade Sati Remedies.
     public func sadeSatiRemedies(_ json: String) async throws -> String { try await call("remedies", "sade-sati-remedies", json) }
-    /// Puja Suggestion.
-    public func pujaSuggestion(_ json: String) async throws -> String { try await call("remedies", "puja-suggestion", json) }
+    /// Remedial Pujas for My Chart.
+    public func chartPujas(_ json: String) async throws -> String { try await call("remedies", "chart-pujas", json) }
     /// Vimshottari at a Date, 5 Levels.
     public func dashaAtDate(_ json: String) async throws -> String { try await call("dashas", "dasha-at-date", json) }
     /// Yogini Dasha, 3 Levels.
@@ -1550,8 +1548,8 @@ public final class Astro96Client: @unchecked Sendable {
     public func nakshatraDailyAreas(_ json: String) async throws -> String { try await call("predictions", "nakshatra-daily-areas", json) }
     /// Panchang Limb Details.
     public func panchangLimbDetails(_ json: String) async throws -> String { try await call("panchang", "panchang-limb-details", json) }
-    /// Panchang Lagna Table.
-    public func panchangLagnaTable(_ json: String) async throws -> String { try await call("panchang", "panchang-lagna-table", json) }
+    /// Rising Sign Timetable.
+    public func risingSignTimetable(_ json: String) async throws -> String { try await call("panchang", "rising-sign-timetable", json) }
     /// Compare Methods.
     public func compareMethods(_ json: String) async throws -> String { try await call("utilities", "compare-methods", json) }
     /// Ayanamsha List.
@@ -1562,8 +1560,8 @@ public final class Astro96Client: @unchecked Sendable {
     public func westernPlanetReadings(_ json: String) async throws -> String { try await call("western", "western-planet-readings", json) }
     /// House Cusp Readings.
     public func westernHouseReadings(_ json: String) async throws -> String { try await call("western", "western-house-readings", json) }
-    /// Life Forecast.
-    public func westernLifeForecast(_ json: String) async throws -> String { try await call("western", "western-life-forecast", json) }
+    /// Life Themes Forecast.
+    public func westernLifeThemes(_ json: String) async throws -> String { try await call("western", "western-life-themes", json) }
     /// Solar Return Readings.
     public func westernSolarReturnReport(_ json: String) async throws -> String { try await call("western", "western-solar-return-report", json) }
     /// Numerology Report.
@@ -1634,14 +1632,14 @@ public final class Astro96Client: @unchecked Sendable {
     public func mantraLibrary(_ json: String) async throws -> String { try await call("remedies", "mantra-library", json) }
     /// Mole Astrology (Samudrika Shastra).
     public func moleAstrology(_ json: String) async throws -> String { try await call("predictions", "mole-astrology", json) }
-    /// Karz Mukti (Debt Relief) Report.
-    public func reportKarzMukti(_ json: String) async throws -> String { try await call("reports", "report-karz-mukti", json) }
-    /// Dhan Yog (Wealth Yoga) Report.
-    public func reportDhanYog(_ json: String) async throws -> String { try await call("reports", "report-dhan-yog", json) }
-    /// Bhagya (Fortune) Report.
-    public func reportBhagya(_ json: String) async throws -> String { try await call("reports", "report-bhagya", json) }
-    /// Lal Kitab Kundli Report.
-    public func reportLalKitabKundli(_ json: String) async throws -> String { try await call("reports", "report-lal-kitab-kundli", json) }
+    /// Debt Relief Report.
+    public func reportDebtRelief(_ json: String) async throws -> String { try await call("reports", "report-debt-relief", json) }
+    /// Wealth Yogas Report.
+    public func reportWealthYogas(_ json: String) async throws -> String { try await call("reports", "report-wealth-yogas", json) }
+    /// Fortune & Destiny Report.
+    public func reportFortuneDestiny(_ json: String) async throws -> String { try await call("reports", "report-fortune-destiny", json) }
+    /// Lal Kitab Chart Report.
+    public func reportLalKitabChart(_ json: String) async throws -> String { try await call("reports", "report-lal-kitab-chart", json) }
     /// Panchaka Rahita Muhurta.
     public func panchakaRahita(_ json: String) async throws -> String { try await call("festivals-muhurta", "panchaka-rahita", json) }
     /// Do Ghati Muhurta.
@@ -1670,8 +1668,6 @@ public final class Astro96Client: @unchecked Sendable {
     public func vastuOverlayImage(_ json: String) async throws -> String { try await call("vastu", "vastu-overlay-image", json) }
     /// Vastu Report.
     public func vastuReport(_ json: String) async throws -> String { try await call("vastu", "vastu-report", json) }
-    /// Vastu Sources and Conventions.
-    public func vastuSources(_ json: String) async throws -> String { try await call("vastu", "vastu-sources", json) }
     /// Arabic Lots.
     public func arabicLots(_ json: String) async throws -> String { try await call("western", "arabic-lots", json) }
     /// Draconic Chart.
@@ -1764,8 +1760,6 @@ public final class Astro96Client: @unchecked Sendable {
     public func iskconSkippedTithi(_ json: String) async throws -> String { try await call("festivals-muhurta", "iskcon-skipped-tithi", json) }
     /// Running Choghadiya and Hora.
     public func panchangRunningPeriods(_ json: String) async throws -> String { try await call("panchang", "panchang-running-periods", json) }
-    /// Rule Registry.
-    public func ruleRegistry(_ json: String) async throws -> String { try await call("utilities", "rule-registry", json) }
     /// Weekday Deities Directory.
     public func weekdayDeities(_ json: String) async throws -> String { try await call("festivals-muhurta", "weekday-deities", json) }
     /// Vivah Lagna Windows.
@@ -1792,10 +1786,10 @@ public final class Astro96Client: @unchecked Sendable {
     public func ramaShalakaChart(_ json: String) async throws -> String { try await call("predictions", "rama-shalaka-chart", json) }
     /// Western Natal Chart with Options.
     public func westernNatalOptions(_ json: String) async throws -> String { try await call("western", "western-natal-options", json) }
-    /// Sabian Degree Index.
-    public func sabianDegreeIndex(_ json: String) async throws -> String { try await call("western", "sabian-degree-index", json) }
-    /// Charubel Degree Symbols.
-    public func charubelDegrees(_ json: String) async throws -> String { try await call("western", "charubel-degrees", json) }
+    /// Degree Symbols.
+    public func degreeSymbols(_ json: String) async throws -> String { try await call("western", "degree-symbols", json) }
+    /// Degree Images.
+    public func degreeImages(_ json: String) async throws -> String { try await call("western", "degree-images", json) }
     /// Bhava Chart (house systems).
     public func bhavaChart(_ json: String) async throws -> String { try await call("vedic-charts", "bhava-chart", json) }
     /// Rashi Dictionary.
@@ -1816,7 +1810,7 @@ public final class Astro96Client: @unchecked Sendable {
     public func todayFeed(_ json: String) async throws -> String { try await call("panchang", "today-feed", json) }
     /// Latta (Planetary Kick).
     public func latta(_ json: String) async throws -> String { try await call("panchang", "latta", json) }
-    /// Vaar Vela (Narada Purana).
+    /// Vaar Vela (classical weekday table).
     public func vaarVela(_ json: String) async throws -> String { try await call("panchang", "vaar-vela", json) }
     /// Stanapana Muhurta.
     public func stanapana(_ json: String) async throws -> String { try await call("festivals-muhurta", "stanapana", json) }
@@ -1832,39 +1826,33 @@ public final class Astro96Client: @unchecked Sendable {
     public func sankrantiVahanaProfile(_ json: String) async throws -> String { try await call("festivals-muhurta", "sankranti-vahana-profile", json) }
     /// Tamil Yogam Discrepancy Dataset.
     public func tamilYogamDiscrepancies(_ json: String) async throws -> String { try await call("panchang", "tamil-yogam-discrepancies", json) }
-    /// Vaar Vela, Kaal Vela and Kaal Ratri (DrikPanchang and Narada Purana profiles).
+    /// Vaar Vela, Kaal Vela and Kaal Ratri (two profiles).
     public func upagrahaVelas(_ json: String) async throws -> String { try await call("panchang", "upagraha-velas", json) }
     /// Vidaal Yoga (Sun-Moon 28-nakshatra count).
     public func vidaalYoga(_ json: String) async throws -> String { try await call("panchang", "vidaal-yoga", json) }
-    /// Amirthadi Yogam Table (default and Sringeri 2022-23).
+    /// Amirthadi Yogam Table.
     public func amritadiYogamTable(_ json: String) async throws -> String { try await call("panchang", "amritadi-yogam-table", json) }
     /// Bengali and Odia Equal Muhurtas.
     public func regionalMuhurtas(_ json: String) async throws -> String { try await call("panchang", "regional-muhurtas", json) }
     /// Custom Ayadi (user constants).
     public func ayadiCustom(_ json: String) async throws -> String { try await call("vastu", "ayadi-custom", json) }
-    /// Pending Panchanga Items (unavailable).
-    public func pendingPanchangaItems(_ json: String) async throws -> String { try await call("panchang", "pending-panchanga-items", json) }
     /// D5 Panchamsha and D11 Rudramsha Profiles.
     public func d5D11Profiles(_ json: String) async throws -> String { try await call("vedic-charts", "d5-d11-profiles", json) }
     /// D5 and D11 Division Edge Table.
     public func d5D11Edges(_ json: String) async throws -> String { try await call("vedic-charts", "d5-d11-edges", json) }
-    /// Venus Heliacal Visibility (Swiss Ephemeris).
+    /// Venus Heliacal Visibility.
     public func venusHeliacal(_ json: String) async throws -> String { try await call("panchang", "venus-heliacal", json) }
-    /// Venus Heliacal vs Published Asta and Udaya (Delhi 2026).
-    public func venusHeliacalComparison(_ json: String) async throws -> String { try await call("panchang", "venus-heliacal-comparison", json) }
-    /// Rashi Dasha Inventory.
-    public func rashiDashaInventory(_ json: String) async throws -> String { try await call("dashas", "rashi-dasha-inventory", json) }
     /// Sthira Dasha (from a Brahma sign).
     public func sthiraDashaBrahma(_ json: String) async throws -> String { try await call("dashas", "sthira-dasha-brahma", json) }
     /// Narayana Dasha Antardashas (solar-arc).
     public func narayanaAntardasha(_ json: String) async throws -> String { try await call("dashas", "narayana-antardasha", json) }
     /// Brahma Selection (Jaimini Upadesa Sutras).
     public func brahmaSelection(_ json: String) async throws -> String { try await call("dashas", "brahma-selection", json) }
-    /// Full Ayadi, Utpala and Samarangana (convention).
+    /// Full Ayadi, two formula sets (convention).
     public func ayadiFull(_ json: String) async throws -> String { try await call("vastu", "ayadi-full", json) }
-    /// Brihaspati Samvatsara (DrikPanchang-calibrated).
-    public func brihaspatiSamvatsaraCalibrated(_ json: String) async throws -> String { try await call("panchang", "brihaspati-samvatsara-calibrated", json) }
-    /// Rashi Dasha Antardashas (equal twelfths or BPHS).
+    /// Brihaspati Samvatsara.
+    public func brihaspatiSamvatsaraModern(_ json: String) async throws -> String { try await call("panchang", "brihaspati-samvatsara-modern", json) }
+    /// Rashi Dasha Antardashas.
     public func rashiAntardasha(_ json: String) async throws -> String { try await call("dashas", "rashi-antardasha", json) }
     /// Tarot Card Library.
     public func tarotCards(_ json: String) async throws -> String { try await call("tarot", "tarot-cards", json) }
