@@ -84,7 +84,7 @@ public final class Astro96Client: @unchecked Sendable {
         } else {
             self.app = nil
         }
-        self.userAgent = "96astro-swift/0.3.7 plt/" + Astro96Client.platform
+        self.userAgent = "96astro-swift/0.3.8 plt/" + Astro96Client.platform
         let trimmed = baseURL.hasSuffix("/") ? String(baseURL.dropLast()) : baseURL
         // The key is sent on every call, so only https is accepted (plain http only for localhost).
         let parts = URLComponents(string: trimmed)
@@ -1934,4 +1934,6 @@ public final class Astro96Client: @unchecked Sendable {
     public func faceScanReadingLuck(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-luck", json) }
     /// Face Reading: Challenges.
     public func faceScanReadingChallenges(_ json: String) async throws -> String { try await call("face-reading", "face-scan-reading-challenges", json) }
+    /// Ahargana Mean Planets.
+    public func aharganaMeanPlanets(_ json: String) async throws -> String { try await call("panchang", "ahargana-mean-planets", json) }
 }
